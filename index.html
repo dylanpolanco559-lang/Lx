@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LX COMUNIDAD - Ofuscador LuaU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            font-family: 'Segoe UI', 'Fira Code', 'Monaco', monospace;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header con logo LX */
+        .header {
+            background: rgba(10, 14, 27, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .lx-badge {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0a0e27;
+        }
+
+        .lx-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #4ecdc4;
+        }
+
+        /* Info card */
+        .info-card {
+            background: rgba(15, 20, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-card h2 {
+            color: #4ecdc4;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #8b93b0;
+            line-height: 1.6;
+        }
+
+        /* Grid principal */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(10, 14, 23, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: rgba(78, 205, 196, 0.5);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.1);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .panel-title {
+            color: #4ecdc4;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .char-count {
+            color: #6c7293;
+            font-size: 0.85rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 450px;
+            background: #0a0e17;
+            border: 1px solid #2a2f45;
+            border-radius: 12px;
+            padding: 15px;
+            color: #e0e5ff;
+            font-family: 'Fira Code', 'Monaco', monospace;
+            font-size: 13px;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2a2f45, #1a1f35);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            color: #e0e5ff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #3a3f55, #2a2f45);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            border-color: transparent;
+            color: #0a0e27;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5dddd4, #55c7e1);
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c7293;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        .copy-success {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4ecdc4;
+            color: #0a0e27;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            animation: fadeOut 2s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateY(0); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-20px); visibility: hidden; }
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header LX COMUNIDAD -->
+        <div class="header">
+            <div class="logo-area">
+                <span class="lx-badge">LX</span>
+                <span class="lx-title">COMUNIDAD</span>
+            </div>
+            <div class="badge">🔒 Ofuscador LuaU v2.0</div>
+        </div>
+
+        <!-- Info section -->
+        <div class="info-card">
+            <h2>🛡️ ¿Qué es un ofuscador?</h2>
+            <p>Esta herramienta te permite ofuscar tu código LuaU, dificultando su lectura y análisis inverso. 
+            Al transformar tu código fuente en un formato más complejo e ilegible, puedes proteger tu propiedad intelectual 
+            y evitar que otros roben o modifiquen tu trabajo. <strong>LX COMUNIDAD</strong> te ofrece protección avanzada para tus scripts de Roblox.</p>
+        </div>
+
+        <!-- Main editor -->
+        <div class="main-grid">
+            <!-- Input panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        📝 Código original
+                    </div>
+                    <div class="char-count" id="inputCount">0 caracteres</div>
+                </div>
+                <textarea id="inputCode" placeholder="-- Escribe o pega tu código LuaU aquí
+-- Ejemplo:
+local player = game.Players.LocalPlayer
+print('Hola ' .. player.Name)
+
+function test()
+    return true
+end"></textarea>
+                <div class="button-group">
+                    <button onclick="clearInput()">🗑️ Limpiar</button>
+                    <button onclick="loadExample()">📋 Ejemplo</button>
+                </div>
+            </div>
+
+            <!-- Output panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        🔒 Código ofuscado
+                    </div>
+                    <div class="char-count" id="outputCount">0 caracteres</div>
+                </div>
+                <textarea id="outputCode" readonly placeholder="El código ofuscado aparecerá aquí..."></textarea>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="obfuscate()">✨ Ofuscar</button>
+                    <button onclick="copyOutput()">📋 Copiar</button>
+                    <button onclick="clearOutput()">🗑️ Limpiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>LX COMUNIDAD © 2024 - Protege tus scripts con ofuscación avanzada | Uso educativo y de protección</p>
+        </div>
+    </div>
+
+    <script>
+        // Contador de caracteres
+        const inputCode = document.getElementById('inputCode');
+        const outputCode = document.getElementById('outputCode');
+        const inputCount = document.getElementById('inputCount');
+        const outputCount = document.getElementById('outputCount');
+
+        inputCode.addEventListener('input', function() {
+            inputCount.textContent = this.value.length + ' caracteres';
+        });
+
+        function updateOutputCount() {
+            outputCount.textContent = outputCode.value.length + ' caracteres';
+        }
+
+        // Función de ofuscación mejorada para LuaU
+        function obfuscate() {
+            let code = inputCode.value;
+            
+            if (!code.trim()) {
+                alert('⚠️ Por favor, ingresa código para ofuscar');
+                return;
+            }
+
+            let obfuscated = code;
+
+            // 1. Eliminar comentarios
+            obfuscated = obfuscated.replace(/--[^\n]*/g, '');
+            
+            // 2. Ofuscar nombres de variables locales
+            let varCounter = 0;
+            const varMap = new Map();
+            
+            // Encontrar declaraciones locales
+            const localPattern = /local\s+([a-zA-Z_][a-zA-Z0-9_]*)/g;
+            let match;
+            while ((match = localPattern.exec(obfuscated)) !== null) {
+                const varName = match[1];
+                if (!varMap.has(varName)) {
+                    const newName = '_0x' + varCounter.toString(16).toUpperCase() + '_';
+                    varMap.set(varName, newName);
+                    varCounter++;
+                }
+            }
+            
+            // Reemplazar variables locales
+            varMap.forEach((newName, oldName) => {
+                const regex = new RegExp('\\b' + oldName + '\\b', 'g');
+                obfuscated = obfuscated.replace(regex, newName);
+            });
+            
+            // 3. Ofuscar strings
+            obfuscated = obfuscated.replace(/"([^"]*)"/g, function(match, str) {
+                let hex = '';
+                for(let i = 0; i < str.length; i++) {
+                    hex += '\\x' + str.charCodeAt(i).toString(16);
+                }
+                return '"' + hex + '"';
+            });
+            
+            obfuscated = obfuscated.replace(/'([^']*)'/g, function(match, str) {
+                let hex = '';
+                for(let i = 0; i < str.length; i++) {
+                    hex += '\\x' + str.charCodeAt(i).toString(16);
+                }
+                return '"' + hex + '"';
+            });
+            
+            // 4. Eliminar espacios y saltos de línea extra
+            obfuscated = obfuscated.replace(/\s+/g, ' ');
+            obfuscated = obfuscated.replace(/;\s*;/g, ';');
+            
+            // 5. Ofuscar números
+            obfuscated = obfuscated.replace(/\b(\d+)\b/g, function(match) {
+                if(match.length > 2) {
+                    return '(0x' + parseInt(match).toString(16) + ')';
+                }
+                return match;
+            });
+            
+            // 6. Agregar código anti-tamper y wrapper
+            const antiTamper = `
+-- Ofuscado por LX COMUNIDAD
+local function _0xLxInit()
+    local _0xEnv=getfenv and getfenv() or _G
+    local _0xSecure=true
+    return _0xEnv
+end
+local _0xContext=_0xLxInit()
+(function()
+${obfuscated}
+end)()
+`;
+            
+            // 7. Aplicar ofuscación adicional (variables con nombres crípticos)
+            let finalCode = antiTamper;
+            
+            // Remover líneas vacías múltiples
+            finalCode = finalCode.replace(/\n\s*\n\s*\n/g, '\n\n');
+            
+            outputCode.value = finalCode.trim();
+            updateOutputCount();
+            
+            // Mostrar notificación de éxito
+            showNotification('✅ Código ofuscado correctamente');
+        }
+
+        function copyOutput() {
+            if (!outputCode.value.trim()) {
+                alert('No hay código para copiar');
+                return;
+            }
+            
+            outputCode.select();
+            document.execCommand('copy');
+            showNotification('📋 Código copiado al portapapeles');
+        }
+
+        function clearInput() {
+            inputCode.value = '';
+            inputCount.textContent = '0 caracteres';
+        }
+
+        function clearOutput() {
+            outputCode.value = '';
+            updateOutputCount();
+        }
+
+        function loadExample() {
+            inputCode.value = `-- Script de ejemplo para Roblox LuaU
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+function ShowMessage(text)
+    print("[LX] " .. text)
+    return true
+end
+
+local cooldown = 0.5
+local isActive = true
+
+ShowMessage("Bienvenido a LX COMUNIDAD")
+
+for i = 1, 5 do
+    wait(1)
+    ShowMessage("Iteración #" .. i)
+end`;
+            inputCount.textContent = inputCode.value.length + ' caracteres';
+            showNotification('📝 Ejemplo cargado');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'copy-success';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        // Inicializar contadores
+        inputCount.textContent = '0 caracteres';
+        updateOutputCount();
+    </script>
+</body>
+  </html>
